@@ -19,7 +19,7 @@ Todo lo que veremos se puede practicar en cualquier distribución (Ubuntu, Debia
 | [3.7 Procesos](103-5-procesos.md) | Trabajos (`jobs`, `fg`, `bg`), `ps`, `top`, señales, `kill`, `pkill`, `killall` | 103.5 |
 | [3.8 Prioridad de procesos](103-6-prioridades.md) | Valor *nice*, `nice`, `renice`, prioridades en `ps` y `top` | 103.6 |
 | [3.9 Expresiones regulares](103-7-regex.md) | Anclas, listas, clases POSIX, cuantificadores, grupos, alternativas, BRE y ERE | 103.7 |
-| [3.10 grep y sed](103-7-grep-sed.md) | Opciones avanzadas de `grep`, direcciones e instrucciones de `sed`, sustituciones con grupos | 103.7 |
+| [3.10 grep y sed](103-7-grep-sed.md) | Opciones de `grep`, selección de líneas, borrado y sustitución con `sed`, grupos y `sed -i` | 103.7 |
 
 ### Parte 2 · Usuarios y sistema de archivos
 
