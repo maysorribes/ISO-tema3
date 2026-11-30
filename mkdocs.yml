@@ -66,6 +66,7 @@ nav:
       - 3.14 Permisos especiales: 104-5-permisos-especiales.md
       - 3.15 Enlaces duros y simbólicos: 104-6-enlaces.md
       - 3.16 Jerarquía de directorios: 104-7-fhs.md
+      - 3.17 Gestión de paquetes: 102-4-paquetes.md
   # PRÁCTICAS: para mostrar una práctica, quita el # de su línea aquí
   # y borra sus dos líneas del bloque exclude_docs del final.
   # La línea "- Prácticas:" y la de "practicas/index.md" se descomentan
