@@ -129,9 +129,9 @@ Usuario: $ALUMNO
 No hace falta copiar los comandos: se recogen solos del historial.
 Escribe aquí solo las respuestas a las preguntas de estos ejercicios.
 
-=== Ejercicio 10 · Nombre y usuario del proceso que consume la CPU ===
+=== Ejercicio 1 · Nombre y usuario del proceso que consume la CPU ===
 
-=== Ejercicio 11 · ¿Has necesitado sudo? ¿Por qué? ===
+=== Ejercicio 2 · ¿Has necesitado sudo? ¿Por qué? ===
 
 === Ejercicio 18 · Valor octal de los permisos de /srv/proyectos ===
 

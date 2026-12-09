@@ -32,11 +32,11 @@ run() { printf '\n$ %s\n' "$*" >> "$INF"; eval "$@" >> "$INF" 2>&1; }
     echo "Usuario: $ALUMNO   Máquina: $(hostname)   Fecha: $(date '+%d/%m/%Y %H:%M')"
 } > "$INF"
 
-sec "C1-C2 · Ficheros de trabajo"
+sec "C2-C3 · Ficheros de trabajo"
 run "ls -laR '$HOME_ALUMNO/EXAMEN'"
 run "tar -tzf '$HOME_ALUMNO/EXAMEN/empresa.tar.gz'"
 
-sec "C4 · Procesos"
+sec "C1 · Procesos"
 run "ps -C calculo_pesado,sleep -o pid,ppid,user,ni,stat,%cpu,cmd"
 
 sec "C5 · Usuarios y grupos"
