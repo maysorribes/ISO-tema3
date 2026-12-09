@@ -133,11 +133,11 @@ Escribe aquí solo las respuestas a las preguntas de estos ejercicios.
 
 === Ejercicio 2 · ¿Has necesitado sudo? ¿Por qué? ===
 
-=== Ejercicio 18 · Valor octal de los permisos de /srv/proyectos ===
+=== Ejercicio 17 · Valor octal de los permisos de /srv/proyectos ===
 
-=== Ejercicio 19 · chmod en forma numérica y simbólica. ¿A qué grupo pertenece informe.txt y por qué? ===
+=== Ejercicio 18 · chmod en forma numérica y simbólica. ¿A qué grupo pertenece informe.txt y por qué? ===
 
-=== Ejercicio 20 · chmod en forma numérica y simbólica (fichero y directorio) ===
+=== Ejercicio 19 · chmod en forma numérica y simbólica (fichero y directorio) ===
 EOF
 fi
 chown -R "$ALUMNO": "$HOME_ALUMNO/EXAMEN"
