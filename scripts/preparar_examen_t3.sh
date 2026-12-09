@@ -51,6 +51,18 @@ echo "No deberías poder leer esto" > "$BASE/privado/secreto.txt"
 truncate -s 20M "$BASE/privado/oculto.bin"
 chmod 700 "$BASE/privado"
 
+# Paquete tree: se desinstala y se deja su .deb descargado para el
+# bloque C8, de modo que el examen se pueda hacer sin internet
+echo "Descargando el paquete tree (necesita internet)..."
+apt-get purge -y tree >/dev/null 2>&1
+mkdir -p "$BASE/paquetes"
+( cd "$BASE/paquetes" && apt-get download tree >/dev/null 2>&1 ) \
+    || ( apt-get update >/dev/null 2>&1 && cd "$BASE/paquetes" && apt-get download tree >/dev/null 2>&1 )
+chmod 644 "$BASE"/paquetes/*.deb 2>/dev/null
+if ! ls "$BASE"/paquetes/tree_*.deb >/dev/null 2>&1; then
+    echo "AVISO: no se ha podido descargar tree. Comprueba que hay internet y vuelve a ejecutar el script." >&2
+fi
+
 # Enlaces simbólicos: dos rotos y dos correctos
 ln -s ../datos/leeme            "$BASE/enlaces/leeme_ok"
 ln -s /etc/hostname             "$BASE/enlaces/hostname_ok"
@@ -145,5 +157,6 @@ chown -R "$ALUMNO": "$HOME_ALUMNO/EXAMEN"
 echo
 echo "Listo. Escenario creado en $BASE y directorio de trabajo en $HOME_ALUMNO/EXAMEN"
 echo
-echo "IMPORTANTE: cierra esta terminal y abre una nueva antes de empezar,"
-echo "para que se guarde el historial de comandos."
+echo "AHORA:"
+echo "  1. Desconecta internet: menú Dispositivos > Red > desmarca 'Conectar cable de red'."
+echo "  2. Cierra esta terminal y abre una nueva (para que se guarde el historial)."

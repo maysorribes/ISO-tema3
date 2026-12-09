@@ -64,7 +64,6 @@ run "ls -l '$HOME_ALUMNO/EXAMEN/logs'"
 
 sec "C8 · Paquetes"
 run "dpkg -l tree"
-run "ls -l '$HOME_ALUMNO'/EXAMEN/*.deb"
 run "grep -E ' (install|remove|purge) tree' /var/log/dpkg.log | tail -5"
 
 # Ficheros del alumno
@@ -100,4 +99,5 @@ pkill -x calculo_pesado 2>/dev/null
 sed -i '/# >>> EXAMEN_T3 historial >>>/,/# <<< EXAMEN_T3 historial <<</d' /etc/bash.bashrc
 
 echo "Recogida terminada: $SALIDA"
-echo "Súbelo a la tarea del examen en Aules."
+echo "Vuelve a conectar internet (Dispositivos > Red > 'Conectar cable de red')"
+echo "y sube ese fichero a la tarea del examen en Aules."
