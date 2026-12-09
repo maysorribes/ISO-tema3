@@ -66,6 +66,33 @@ sec "C8 · Paquetes"
 run "dpkg -l tree"
 run "grep -E ' (install|remove|purge) tree' /var/log/dpkg.log | tail -5"
 
+# ---------- Datos para el corrector automático (clave=valor) ----------
+DAT="$DEST/datos_correccion.txt"
+E="$HOME_ALUMNO/EXAMEN"
+d() { printf '%s=%s\n' "$1" "$2" >> "$DAT"; }
+st() { stat -c '%A %U %G %i %h' "$1" 2>/dev/null || echo "NO_EXISTE"; }
+: > "$DAT"
+d version 1
+d alumno "$ALUMNO"
+d calculo_vivo "$(ps -C calculo_pesado -o stat= 2>/dev/null | grep -qv '^Z' && echo 1 || echo 0)"
+d calculo_ni "$(ps -C calculo_pesado -o ni= 2>/dev/null | head -1 | tr -d ' ')"
+d grupo_ventas "$(getent group ventas)"
+d grupo_soporte "$(getent group soporte)"
+d passwd_marta "$(getent passwd marta)"
+d passwd_jorge "$(getent passwd jorge)"
+d shadow_marta "$(awk -F: '$1=="marta"{print $3":"$4":"$5":"$6":"$7":"$8}' /etc/shadow)"
+d grupos_marta "$(id -Gn marta 2>/dev/null)"
+d grupos_jorge "$(id -Gn jorge 2>/dev/null)"
+d proyectos "$(st /srv/proyectos)"
+d informe "$(st /srv/proyectos/informe.txt)"
+d admin "$(st "$E/empresa/admin")"
+d nominas_txt "$(st "$E/empresa/admin/nominas/nominas.txt")"
+d hosts_bak "$(st "$E/empresa/tecnico/incidencias/hosts.bak")"
+d hosts_duro "$(st "$E/hosts_duro")"
+d logs_tipo "$(stat -c %F "$E/logs" 2>/dev/null)"
+d logs_destino "$(readlink "$E/logs" 2>/dev/null)"
+d tree "$(dpkg-query -W -f='${Status}' tree 2>/dev/null)"
+
 # Ficheros del alumno
 cp -a "$HOME_ALUMNO/EXAMEN" "$DEST/EXAMEN" 2>/dev/null
 rm -f "$DEST"/EXAMEN/*.deb
