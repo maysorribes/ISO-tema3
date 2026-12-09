@@ -53,8 +53,7 @@ run "chage -l marta"
 run "chage -l jorge"
 
 sec "C6 · Permisos"
-run "ls -ld /srv/proyectos"
-run "ls -la /srv/proyectos"
+run "ls -l /home/jorge/informe.txt"
 run "ls -ld '$HOME_ALUMNO/EXAMEN/empresa/admin' '$HOME_ALUMNO/EXAMEN/empresa/admin/nominas'"
 run "ls -l '$HOME_ALUMNO/EXAMEN/empresa/admin/nominas'"
 
@@ -72,7 +71,7 @@ E="$HOME_ALUMNO/EXAMEN"
 d() { printf '%s=%s\n' "$1" "$2" >> "$DAT"; }
 st() { stat -c '%A %U %G %i %h' "$1" 2>/dev/null || echo "NO_EXISTE"; }
 : > "$DAT"
-d version 1
+d version 2
 d alumno "$ALUMNO"
 d calculo_vivo "$(ps -C calculo_pesado -o stat= 2>/dev/null | grep -qv '^Z' && echo 1 || echo 0)"
 d calculo_ni "$(ps -C calculo_pesado -o ni= 2>/dev/null | head -1 | tr -d ' ')"
@@ -83,8 +82,7 @@ d passwd_jorge "$(getent passwd jorge)"
 d shadow_marta "$(awk -F: '$1=="marta"{print $3":"$4":"$5":"$6":"$7":"$8}' /etc/shadow)"
 d grupos_marta "$(id -Gn marta 2>/dev/null)"
 d grupos_jorge "$(id -Gn jorge 2>/dev/null)"
-d proyectos "$(st /srv/proyectos)"
-d informe "$(st /srv/proyectos/informe.txt)"
+d informe "$(st /home/jorge/informe.txt)"
 d admin "$(st "$E/empresa/admin")"
 d nominas_txt "$(st "$E/empresa/admin/nominas/nominas.txt")"
 d hosts_bak "$(st "$E/empresa/tecnico/incidencias/hosts.bak")"
