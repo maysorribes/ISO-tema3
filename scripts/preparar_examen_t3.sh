@@ -147,9 +147,9 @@ Escribe aquí solo las respuestas a las preguntas de estos ejercicios.
 
 === Ejercicio 16 · Valor octal de los permisos de /srv/proyectos ===
 
-=== Ejercicio 17 · chmod en forma numérica y simbólica. ¿A qué grupo pertenece informe.txt y por qué? ===
+=== Ejercicio 17 · chmod que has usado (numérico o simbólico). ¿A qué grupo pertenece informe.txt y por qué? ===
 
-=== Ejercicio 18 · chmod en forma numérica y simbólica (fichero y directorio) ===
+=== Ejercicio 18 · chmod que has usado (numérico o simbólico) para el fichero y el directorio ===
 EOF
 fi
 chown -R "$ALUMNO": "$HOME_ALUMNO/EXAMEN"
