@@ -143,9 +143,13 @@ Escribe aquí solo las respuestas a las preguntas de estos ejercicios.
 
 === Ejercicio 1 · Nombre y usuario del proceso que consume la CPU ===
 
-=== Ejercicio 16 · chmod en forma numérica y simbólica ===
+=== Ejercicio 2 · ¿Has necesitado sudo? ¿Por qué? ===
 
-=== Ejercicio 17 · chmod en forma numérica y simbólica (fichero y directorio) ===
+=== Ejercicio 16 · Valor octal de los permisos de /srv/proyectos ===
+
+=== Ejercicio 17 · chmod en forma numérica y simbólica. ¿A qué grupo pertenece informe.txt y por qué? ===
+
+=== Ejercicio 18 · chmod en forma numérica y simbólica (fichero y directorio) ===
 EOF
 fi
 chown -R "$ALUMNO": "$HOME_ALUMNO/EXAMEN"
